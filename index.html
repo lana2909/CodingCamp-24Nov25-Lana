@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List App</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>To-Do List</h1>
+      <p class="subtitle">Simple, clean, dan nggak ribet.</p>
+    </header>
+
+    <!-- FORM INPUT -->
+    <section class="card">
+      <h2>Tambah To-Do</h2>
+      <form id="todo-form" novalidate>
+        <div class="form-group">
+          <label for="todo-text">To-Do</label>
+          <input
+            type="text"
+            id="todo-text"
+            placeholder="Contoh: Konfigurasi server, belajar JS, dll."
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="todo-date">Tanggal</label>
+          <input type="date" id="todo-date" required />
+        </div>
+
+        <p id="error-message" class="error-message"></p>
+
+        <button type="submit" class="btn btn-primary">Tambah</button>
+      </form>
+    </section>
+
+    <!-- FILTER -->
+    <section class="card">
+      <h2>Filter</h2>
+      <div class="filters">
+        <div class="form-group">
+          <label for="filter-status">Status</label>
+          <select id="filter-status">
+            <option value="all">Semua</option>
+            <option value="active">Belum Selesai</option>
+            <option value="completed">Selesai</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filter-search">Cari</label>
+          <input
+            type="text"
+            id="filter-search"
+            placeholder="Cari berdasarkan nama to-do..."
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- LIST TO-DO -->
+    <section class="card">
+      <h2>Daftar To-Do</h2>
+      <ul id="todo-list" class="todo-list">
+        <!-- Item akan di-render lewat JavaScript -->
+      </ul>
+
+      <p id="empty-message" class="empty-message">
+        Belum ada to-do. Tambah dulu di form atas.
+      </p>
+    </section>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
